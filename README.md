@@ -64,5 +64,6 @@ docker compose down
 ## Current Limits
 
 - Refund automation is intentionally not implemented; every refund request is handed to the office.
-- Local Docker image and Compose service built and reached healthy status. The container served `/`, returned one live Gemini diagnostic-fee answer, and authenticated staff API access. Attach Neon to Vercel and verify live database persistence. The API project's unpaid-versus-paid billing state and exact charge are not visible here; check Google AI Studio usage/billing. External TLS termination and volume backup are not configured or verified.
-- This folder did not contain a Git repository or remote; repository publication and commit-history verification remain outstanding.
+- Live app: `https://ai-support-agent-pied.vercel.app/`
+- Repository: `https://github.com/shehab0911/ai-support-agent`
+- Docker and live Vercel/Neon chat, staff authentication, booking persistence, order privacy/conflicts, safety, and handoff flows were verified with synthetic cleanup. Check Gemini API usage/billing and review unpaid-tier data terms before real customer data is used. Database backups and stronger staff authentication are operational follow-ups.

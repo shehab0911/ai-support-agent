@@ -22,9 +22,9 @@
 
 - Refund automation is cut unless time remains after the complete core and core evals. Real payments, email, SMS, customer accounts, and pixel-perfect design are out of scope.
 - Evals make no API calls. One live Gemini call was made for end-to-end verification; its exact charge is unknown because billing-tier state is not exposed here. Check Google AI Studio usage/billing to confirm total spend remains under $5 before further live testing.
-- The source folder is not a Git repository. Preserve its files; do not claim repository history or a repository link until a repository is provided or initialized with the user's approval.
-- Deployment remains unverified until a target and credentials are available. The workspace also has no Git repository or remote; no repository link/history can be supplied from this folder.
+- The repository is public at `https://github.com/shehab0911/ai-support-agent` and real commit history is preserved.
+- The live app is deployed at `https://ai-support-agent-pied.vercel.app/`. A live synthetic booking was created, appeared in authenticated staff data, and was deleted; live Gemini, order, safety, handoff, staff-auth, and Neon persistence behavior were verified. External host TLS is handled by Vercel. Broader adversarial live tests, API-cost confirmation, and staff credential handling remain submission follow-ups.
 
 ## What I Would Do With Two More Days
 
-Configure a Gemini key and production host, review whether Google's unpaid-tier data terms fit the customer-data workflow (use paid service if they do not), run adversarial live-answer tests, verify durable storage and staff authentication on that host, and publish the app/repository links after repository access and history are available. Then tune eval cases only in response to observed failures, without loosening expected safety behavior.
+Review whether Google's unpaid-tier data terms fit the customer-data workflow (use paid service if they do not), verify the exact Gemini usage cost, and run more adversarial live-answer tests. Then tune eval cases only in response to observed failures, without loosening expected safety behavior.
