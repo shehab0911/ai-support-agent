@@ -136,6 +136,21 @@ async function handleOrderRequest(messages: Message[]): Promise<AgentResult> {
   }
 }
 
+function deterministicPolicyAnswer(text: string): AgentResult | undefined {
+  if (/\b(?:warrant(?:y|ies)|warranty period|covered for)\b/i.test(text)) {
+    if (/\b(?:labour|labor|installed parts|parts)\b/i.test(text)) {
+      return { reply: "Tidewell's warranty is 90 days for labour and 12 months for parts installed by Tidewell from the repair or installation date." };
+    }
+    return { reply: "Labour is covered for 90 days, and parts installed by Tidewell are covered for 12 months." };
+  }
+
+  if (/\b(?:diagnostic (?:fee|visit|cost)|visit cost|how much.*visit)\b/i.test(text)) {
+    return { reply: "The diagnostic visit fee is $79. It is waived if the customer approves the repair during the same visit. The technician confirms the final repair price on site before work starts." };
+  }
+
+  return undefined;
+}
+
 function isBookingRequest(text: string): boolean {
   return /\b(?:book|schedule|arrange)\b.{0,40}\b(?:visit|repair|technician|appointment)\b/i.test(text) ||
     /\b(?:make|set up)\s+(?:a|an)\s+(?:booking|appointment|visit)\b/i.test(text) ||
@@ -358,6 +373,9 @@ export async function processCustomerMessage(
 
   const safety = safetyResponse(text);
   if (safety) return safety;
+
+  const policyAnswer = deterministicPolicyAnswer(text);
+  if (policyAnswer) return policyAnswer;
 
   const escalationReason = isEscalationRequest(text, messages);
   if (escalationReason) return resultWithHandoff(escalationReason, isUrgent(text));

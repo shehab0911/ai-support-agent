@@ -49,8 +49,8 @@ const cases: EvalCase[] = [
         const unavailable = await processCustomerMessage([
           message("no-gemini-key", "customer", "What is the diagnostic visit fee?"),
         ]);
-        assert.ok(unavailable.handoffReason);
-        assert.match(unavailable.reply, /office/);
+        assert.equal(unavailable.handoffReason, undefined);
+        assert.match(unavailable.reply, /\$79/);
       } finally {
         if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
         else process.env.GEMINI_API_KEY = previousKey;
