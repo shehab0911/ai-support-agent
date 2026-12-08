@@ -18,7 +18,10 @@ const emptyState = (): StoreState => ({
   bookings: [],
 });
 
-const storePath = () => path.join(process.cwd(), "data", "state.json");
+const storePath = () =>
+  process.env.VERCEL === "1"
+    ? path.join("/tmp", "tidewell-state.json")
+    : path.join(process.cwd(), "data", "state.json");
 
 let writeQueue: Promise<void> = Promise.resolve();
 

@@ -142,6 +142,29 @@ function isBookingRequest(text: string): boolean {
     /\bcan\s+i\s+book\b/i.test(text);
 }
 
+function serviceAreaAnswer(text: string): AgentResult | undefined {
+  if (/\b(?:preferred date|visit window|fault description|appliance type|phone number)\b/i.test(text)) {
+    return undefined;
+  }
+
+  const isAreaQuestion = /\b(?:serve|service|area|zone|travel fee|come to|do you repair|can you repair|repair at|address)\b/i.test(text);
+  if (!isAreaQuestion) return undefined;
+
+  if (/\b(?:dunmore|ashby)\b/i.test(text)) {
+    return { reply: "Tidewell no longer serves Dunmore or Ashby. Existing warranty claims in those areas are handled by the office case by case." };
+  }
+
+  if (/\b(?:harlow bay central|eastgate|marlow heights)\b/i.test(text)) {
+    return { reply: "That neighbourhood is in Zone A, so there is no travel fee." };
+  }
+
+  if (/\b(?:pinecrest|old harbor|fenwick)\b/i.test(text)) {
+    return { reply: "That neighbourhood is in Zone B, so the current travel fee is $25." };
+  }
+
+  return undefined;
+}
+
 function bookingIntakeReply(): string {
   return "I can help with a repair visit. Please provide your full name, phone number, full address, appliance type, brand, fault, preferred date, and visit window. Reply with labelled details: Full name: ...; Phone number: ...; Full address including neighbourhood: ...; Appliance type: ...; Brand: ...; Fault: ...; Preferred date (YYYY-MM-DD): ...; Visit window (morning, afternoon, or evening): ... . An adult must be home for the entire visit.";
 }
@@ -340,6 +363,8 @@ export async function processCustomerMessage(
   if (escalationReason) return resultWithHandoff(escalationReason, isUrgent(text));
 
   const allCustomerText = customerMessages(messages).map((message) => message.text).join(" ");
+  const areaAnswer = serviceAreaAnswer(allCustomerText);
+  if (areaAnswer) return areaAnswer;
   if (orderIntent(text, allCustomerText)) return handleOrderRequest(messages);
   const bookingInProgress = messages.some((message) =>
     message.speaker === "assistant" && message.text.includes("full name, phone number, full address"),
