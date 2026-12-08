@@ -41,7 +41,7 @@ npm run start
 
 See `.env.example` for `GEMINI_MODEL`, `GEMINI_API_KEY`, `STAFF_USERNAME`, and `STAFF_PASSWORD`. Store all real credentials in the deployment platform's secret manager. The Gemini free tier is quota-limited; if unavailable, model-dependent answers hand off rather than switching to a paid tier.
 
-Conversation data is stored server-side in `data/state.json`, created on first write. The target host must retain that path across restarts and run a single app instance. The supplied Tidewell source files are read-only application inputs and must remain present in the deployed app.
+On Docker/local, conversation data is stored in `data/state.json`, created on first write. Docker must retain that path across restarts and run a single app instance. On Vercel, Neon/Postgres is used for conversations, messages, handoffs, and bookings. Set `DATABASE_URL` (preferred) or Neon/Vercel's `POSTGRES_URL` environment variable. The four tables are created automatically when the first Vercel database operation runs. The supplied Tidewell source files are read-only application inputs and must remain present in the deployed app.
 
 ## Docker Production Run
 
@@ -64,5 +64,5 @@ docker compose down
 ## Current Limits
 
 - Refund automation is intentionally not implemented; every refund request is handed to the office.
-- Local Docker image and Compose service built and reached healthy status. The container served `/`, returned one live Gemini diagnostic-fee answer, and authenticated staff API access. The API project's unpaid-versus-paid billing state and exact charge are not visible here; check Google AI Studio usage/billing. External deployment, TLS termination, and volume backup are not configured or verified.
+- Local Docker image and Compose service built and reached healthy status. The container served `/`, returned one live Gemini diagnostic-fee answer, and authenticated staff API access. Attach Neon to Vercel and verify live database persistence. The API project's unpaid-versus-paid billing state and exact charge are not visible here; check Google AI Studio usage/billing. External TLS termination and volume backup are not configured or verified.
 - This folder did not contain a Git repository or remote; repository publication and commit-history verification remain outstanding.
