@@ -31,6 +31,16 @@ flowchart LR
 
 The agent uses deterministic rules for privacy, safety, order verification, escalation, and booking checks. Gemini is used only for document-grounded synthesis after the supported rules run. Staff records include complete transcripts, handoffs with reasons, and created bookings.
 
+## System Pictures
+
+### Customer Chat
+
+![Customer chat system picture](system%20picture/Customer%20chat.png)
+
+### Staff View
+
+![Staff view system picture](system%20picture/Staff%20view.png)
+
 ## Run Locally
 
 ```powershell
