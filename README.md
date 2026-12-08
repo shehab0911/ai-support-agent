@@ -7,6 +7,30 @@
 - Docker Engine with Docker Compose v2 for the container deployment.
 - A persistent volume for `data/state.json`. The JSON store is for a single Node.js process; do not deploy it to an ephemeral or multi-instance filesystem.
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    Customer[Customer chat] --> ChatAPI[POST /api/chat]
+    Staff[Lena staff view] --> StaffAPI[GET /api/staff]
+
+    ChatAPI --> Agent[Support agent]
+    Agent --> Safety[Safety and escalation rules]
+    Agent --> Orders[Verified order lookup]
+    Agent --> Booking[Booking validation]
+    Agent --> Knowledge[Supplied Tidewell documents]
+
+    Knowledge --> Gemini[Google Gemini API]
+    Orders --> Storage[(Neon on Vercel / JSON locally)]
+    Booking --> Storage
+    Agent --> Storage
+
+    Storage --> StaffAPI
+    StaffAPI --> Staff
+```
+
+The agent uses deterministic rules for privacy, safety, order verification, escalation, and booking checks. Gemini is used only for document-grounded synthesis after the supported rules run. Staff records include complete transcripts, handoffs with reasons, and created bookings.
+
 ## Run Locally
 
 ```powershell
